@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhini & Daniel ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(180deg,#0f0f0f,#1a1a1a);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .background{
+      position:fixed;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .heart{
+      position:absolute;
+      color:rgba(255,255,255,0.08);
+      animation:float 10s linear infinite;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+
+      to{
+        transform:translateY(-10vh);
+        opacity:1;
+      }
+    }
+
+    .container{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:30px 20px;
+    }
+
+    .spotify-card{
+      width:100%;
+      max-width:420px;
+      background:rgba(255,255,255,0.06);
+      backdrop-filter:blur(12px);
+      border-radius:30px;
+      padding:25px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+      animation:aparecer 1.5s ease;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .album{
+      width:100%;
+      border-radius:25px;
+      overflow:hidden;
+      margin-bottom:20px;
+    }
+
+    .album img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .song-title{
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:5px;
+    }
+
+    .artist{
+      opacity:0.7;
+      margin-bottom:20px;
+    }
+
+    .message{
+      line-height:1.8;
+      font-size:1rem;
+      margin-bottom:25px;
+      color:rgba(255,255,255,0.92);
+      white-space:pre-line;
+    }
+
+    .counter{
+      background:rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:20px;
+      margin-bottom:20px;
+    }
+
+    .counter h3{
+      margin-bottom:10px;
+      font-size:1rem;
+      opacity:0.8;
+    }
+
+    .time{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      text-align:center;
+    }
+
+    .time div{
+      background:rgba(255,255,255,0.06);
+      padding:12px;
+      border-radius:15px;
+    }
+
+    .time span{
+      display:block;
+      font-size:1.5rem;
+      font-weight:700;
+    }
+
+    .gallery{
+      margin-top:25px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:15px;
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    .btn{
+      width:100%;
+      margin-top:25px;
+      padding:15px;
+      border:none;
+      border-radius:50px;
+      background:#1db954;
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    .final{
+      display:none;
+      margin-top:20px;
+      text-align:center;
+      line-height:1.8;
+      animation:aparecer 1s ease;
+    }
+
+    .footer{
+      margin-top:20px;
+      text-align:center;
+      opacity:0.6;
+      font-size:0.9rem;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<!-- INTRO -->
+<div id="intro" style="position:fixed; inset:0; background:#000; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:9999; text-align:center; padding:30px;">
+
+  <h1 style="font-size:2.5rem; margin-bottom:20px;">
+    Para la princesa más linda ❤️
+  </h1>
+
+  <p style="max-width:500px; line-height:1.8; color:rgba(255,255,255,0.8); margin-bottom:30px;">
+    Hoy no solo celebramos tu cumpleaños… también celebramos nuestra historia ✨
+  </p>
+
+  <button onclick="abrirSorpresa()" style="padding:15px 30px; border:none; border-radius:50px; background:#1db954; color:white; font-size:1rem; cursor:pointer; font-weight:600;">
+    Abrir sorpresa ❤️
+  </button>
+
+</div>
+
+<div class="container">
+
+  <div class="spotify-card">
+
+    <!-- FOTO PRINCIPAL -->
+    <div class="album">
+      <img src="principal.jpg" alt="Nosotros">
+    </div>
+
+    <div class="song-title">
+      Jhini & Daniel ❤️
+    </div>
+
+    <div class="artist">
+      ∞ ∞ ∞ ∞ 
+    </div>
+
+    <!-- SPOTIFY -->
+    <iframe style="border-radius:12px; margin-bottom:20px;"
+      src="https://open.spotify.com/intl-es/track/1pGibCz6tMyW6sdVP7AuLn?si=8462ffde34774ee8"
+      width="100%"
+      height="80"
+      frameBorder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <!-- MENSAJE -->
+    <div class="message">
+
+Mi princesa ❤️
+
+Aunque hoy la distancia nos separe, quiero que sepas que siempre estás presente en mis pensamientos y en mi corazón.
+
+Gracias por llegar a mi vida y hacer que estos 3 meses se sientan tan especiales.
+Gracias por cada llamada, cada mensaje y cada momento bonito que compartimos juntos.
+
+Espero que este sea solo el comienzo de muchísimo tiempo juntos.
+Quiero seguir creando recuerdos contigo, seguir riendo contigo y seguir acompañándote en cada etapa de tu vida.
+
+A veces pienso en lo mucho que has cambiado mis días sin darte cuenta. Incluso en los momentos más simples, logras sacarme una sonrisa y hacerme sentir tranquilo solamente con hablar contigo.
+
+Me encanta escuchar tu voz, saber de ti y sentir que, aun estando lejos, siempre encontramos la manera de estar cerca el uno del otro… ya sabes a lo que me refiero 😈🤤
+
+Quiero que hoy disfrutes muchísimo tu cumpleaños, porque mereces todo lo bonito del mundo. Mereces sonreír, sentirte querida y recordar siempre lo especial que eres para mí.
+
+Estoy para apoyarte cuando lo necesites y para seguir construyendo poco a poco esta historia tan bonita que tenemos.
+
+Hoy no solo celebro tu cumpleaños… también celebro la suerte de tenerte conmigo ❤️
+
+Y aunque todavía nos falten muchos momentos por vivir juntos, quiero que sepas que eres alguien que realmente quiero en mi vida por mucho tiempo más.
+
+Gracias por existir, por coincidir conmigo y por convertirte en alguien tan especial para mí en tan poco tiempo ❤️
+
+Feliz cumpleaños mi Jhini hermosa ✨
+
+Te amo muchísimo ❤️
+
+    </div>
+
+    <!-- CONTADOR -->
+    <div class="counter">
+
+      <h3>Nuestro tiempo juntos ❤️</h3>
+
+      <div class="time">
+
+        <div>
+          <span id="days">0</span>
+          Días juntos ❤️
+        </div>
+
+        <div>
+          <span id="hours">0</span>
+          Horas pensando en ti
+        </div>
+
+        <div>
+          <span id="minutes">0</span>
+          Min amándote
+        </div>
+
+        <div>
+          <span id="seconds">0</span>
+          Seg extrañándote
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- GALERÍA -->
+    <div class="gallery">
+
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+      <img src="foto4.jpg">
+
+    </div>
+
+    <!-- BOTON -->
+    <button class="btn" onclick="mostrarMensaje()">
+      No presiones esto 👀
+    </button>
+
+    <!-- MENSAJE FINAL -->
+    <div class="final" id="finalMessage">
+
+      <h2 style="margin-bottom:15px;">
+        Para ti ❤️
+      </h2>
+
+      Te amo muchísimo ❤️
+      <br><br>
+
+      Gracias por cada momento, cada sonrisa y cada recuerdo que estamos creando juntos.
+
+      Aunque hoy estemos lejos, siento que cada día estamos más unidos.
+
+      Eres una de las mejores cosas que me pasaron este año ✨
+
+      <br><br>
+
+      Feliz cumpleaños mi princesa hermosa 💖
+
+    </div>
+
+    <div class="footer">
+      Hecho especialmente para ti 💖
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  // FECHA RELACIÓN
+  const startDate = new Date('2026-02-08T00:00:00');
+
+  function updateCounter(){
+
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('days').innerText = days;
+    document.getElementById('hours').innerText = hours;
+    document.getElementById('minutes').innerText = minutes;
+    document.getElementById('seconds').innerText = seconds;
+
+  }
+
+  setInterval(updateCounter,1000);
+  updateCounter();
+
+  function mostrarMensaje(){
+
+    document.getElementById('finalMessage').style.display='block';
+
+    for(let i=0;i<30;i++){
+      createHeart();
+    }
+
+  }
+
+  function abrirSorpresa(){
+    document.getElementById('intro').style.display='none';
+  }
+
+  // CORAZONES
+  function createHeart(){
+
+    const heart=document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML='❤';
+
+    heart.style.left=Math.random()*100+'vw';
+
+    heart.style.fontSize=Math.random()*20+10+'px';
+
+    heart.style.animationDuration=Math.random()*5+5+'s';
+
+    document.getElementById('background').appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },10000);
+
+  }
+
+  setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
